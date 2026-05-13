@@ -1,5 +1,10 @@
 # Claude Code local-only settings (not part of the project)
 .claude/settings.local.json
 
+# Environment variables / secrets — never commit
+.env
+.env.local
+.env.*.local
+
 # macOS
 .DS_Store
