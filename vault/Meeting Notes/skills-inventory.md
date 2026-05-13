@@ -2,9 +2,9 @@
 
 ## Overview
 
-הקובץ הזה מרכז את כל ה-skills שמותקנים תחת `.claude/skills/`. **אף אחד מהם לא נכתב על ידי המשתמש** — כולם vendored מ-Superpowers ומ-Obsidian plugins. הסיבה לתעד אותם ב-vault: לדעת מה זמין מבלי לחפור בקבצים, ולאיזה מצב להפעיל מה.
+הקובץ הזה מרכז את כל ה-skills שמותקנים תחת `.claude/skills/`. **אף אחד מהם לא נכתב על ידי המשתמש** — כולם vendored מ-Superpowers, מ-Obsidian plugins, או מ-`anthropics/skills`. הסיבה לתעד אותם ב-vault: לדעת מה זמין מבלי לחפור בקבצים, ולאיזה מצב להפעיל מה.
 
-נכון לתאריך 2026-05-13 — 17 skills זמינים.
+נכון לתאריך 2026-05-13 — 18 skills זמינים.
 
 ## Skills מותקנים
 
@@ -27,7 +27,7 @@
 | `writing-plans` | כתיבת תוכנית implementation למשימה רב-שלבית. |
 | `writing-skills` | יצירה / עריכת skills. |
 
-### מ-Obsidian plugins (untracked ב-git כרגע)
+### מ-Obsidian plugins (tracked ב-git מ-2026-05-13)
 
 | Skill | למה הוא משמש |
 |---|---|
@@ -35,10 +35,16 @@
 | `obsidian-bases` | יצירה / עריכה של קובצי `.base` (database views עם filters ו-formulas). |
 | `obsidian-vault-workflow` | **חיוני לפרויקט הזה** — הפרוטוקול לקריאה/כתיבה של ה-vault. נטען בכל משימה. |
 
+### מ-`anthropics/skills` (tracked ב-git מ-2026-05-13)
+
+| Skill | למה הוא משמש |
+|---|---|
+| `skill-creator` | יצירה, עריכה ואופטימיזציה של skills חדשים. כולל הרצת evals ומדידת ביצועים. הותקן ידנית מ-https://github.com/anthropics/skills בגלל שאין `claude` CLI במכונה. |
+
 ## Open Questions
 
-- האם להוסיף את 3 ה-skills של Obsidian ל-git? כרגע הם רק מקומיים אצל המשתמש.
-- האם חסר skill ייעודי לכתיבה / מחקר / יצירת תמונות שיתאים ספציפית ל-3 חברי הצוות (יעל/חן/יובל)? אם כן — יש להוסיף ל-`.claude/skills/`.
+- האם חסר skill ייעודי לכתיבה / מחקר / יצירת תמונות שיתאים ספציפית ל-3 חברי הצוות (יעל/חן/יובל)? אם כן — יש להוסיף ל-`.claude/skills/`. כעת יש לנו את `skill-creator` שיכול לעזור ביצירה.
+- האם להתקין את Claude Code CLI בעתיד כדי שפקודות `claude plugin install` יעבדו? כרגע התקנת skills היא ידנית.
 
 ## Session Log
 
@@ -52,3 +58,14 @@
   - שלוש ה-skills של Obsidian נמצאות מקומית ב-`.claude/skills/` אבל לא בקומיט אחרון של git — צריך להחליט אם להוסיף אותן.
   - הסקיל `obsidian-vault-workflow` מקבל **חשיבות מיוחדת** בפרויקט הזה כי הוא נאכף דרך `CLAUDE.md` בכל סשן.
 - **Related:** [[project-overview]], [[reuven-ceo]], [[infrastructure]]
+
+### 2026-05-13 — התקנת skill-creator ב-project scope [shipped]
+- **What was done:**
+  - נוצר sparse clone של `anthropics/skills` והעתקנו את `skills/skill-creator/` לתוך `.claude/skills/skill-creator/` של הפרויקט (248K, כולל `SKILL.md`, `agents/`, `assets/`, `eval-viewer/`, `references/`, `scripts/`, `LICENSE.txt`).
+  - אומת ב-system reminder של רשימת ה-skills: `skill-creator` מופיע **בלי** הקידומת `anthropic-skills:` — מה שמאשר שהוא נטען כ-project-scoped (גובר על הגרסה ברמת ה-plugin).
+- **Decisions:**
+  - **התקנה ידנית במקום `claude plugin install`** — ה-CLI של Claude Code לא מותקן במכונה (רק Claude.app), ולכן הפקודה שהמשתמש ביקש (`claude plugin install skill-creator@claude-plugins-official --scope project`) לא הייתה ישימה. ההעתקה הידנית משיגה אותה תוצאה.
+  - נשמר כל מבנה התת-תיקיות המקורי (agents/assets/eval-viewer/references/scripts) כי הם נדרשים ל-evals ול-skill optimization.
+- **Notes / Caveats:**
+  - אם בעתיד יותקן `claude` CLI, תהיה כפילות פוטנציאלית — צריך להחליט אם להמשיך לתחזק את `skill-creator` כ-vendored ב-git או להסיר ולעבור ל-plugin install.
+- **Related:** [[project-overview]], [[reuven-ceo]]
