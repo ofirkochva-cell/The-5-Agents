@@ -4,7 +4,7 @@
 
 הקובץ הזה מרכז את כל ה-skills שמותקנים תחת `.claude/skills/`. **אף אחד מהם לא נכתב על ידי המשתמש** — כולם vendored מ-Superpowers, מ-Obsidian plugins, או מ-`anthropics/skills`. הסיבה לתעד אותם ב-vault: לדעת מה זמין מבלי לחפור בקבצים, ולאיזה מצב להפעיל מה.
 
-נכון לתאריך 2026-05-13 — 18 skills זמינים.
+נכון לתאריך 2026-05-13 — 19 skills זמינים (כולל אחד מותאם לצוות).
 
 ## Skills מותקנים
 
@@ -41,6 +41,12 @@
 |---|---|
 | `skill-creator` | יצירה, עריכה ואופטימיזציה של skills חדשים. כולל הרצת evals ומדידת ביצועים. הותקן ידנית מ-https://github.com/anthropics/skills בגלל שאין `claude` CLI במכונה. |
 
+### Custom (נכתבו לצוות הזה)
+
+| Skill | למה הוא משמש |
+|---|---|
+| `gpt-image-gen` | מעטפת ל-OpenAI Images API (`gpt-image-2`). מקבל prompt + output-path, מחזיר PNG. בשימוש של יובל. דורש `OPENAI_API_KEY` ב-`.env`. |
+
 ## Open Questions
 
 - האם חסר skill ייעודי לכתיבה / מחקר / יצירת תמונות שיתאים ספציפית ל-3 חברי הצוות (יעל/חן/יובל)? אם כן — יש להוסיף ל-`.claude/skills/`. כעת יש לנו את `skill-creator` שיכול לעזור ביצירה.
@@ -69,3 +75,12 @@
 - **Notes / Caveats:**
   - אם בעתיד יותקן `claude` CLI, תהיה כפילות פוטנציאלית — צריך להחליט אם להמשיך לתחזק את `skill-creator` כ-vendored ב-git או להסיר ולעבור ל-plugin install.
 - **Related:** [[project-overview]], [[reuven-ceo]]
+
+### 2026-05-13 — הוספת custom skill: gpt-image-gen [shipped]
+- **What was done:**
+  - נוצר `.claude/skills/gpt-image-gen/SKILL.md` — מעטפת דקה ל-OpenAI Images API (model `gpt-image-2`). זה הסקיל המותאם הראשון של הצוות (לא vendored).
+  - הסקיל משמש את הסוכן יובל (`.claude/agents/yuval.md`). יובל מנסח את ה-prompt; הסקיל רק שולח, מפענח base64, ושומר PNG.
+- **Decisions:**
+  - **מודל קבוע: `gpt-image-2`** (יצא 21 באפריל 2026). תועד אזהרה מפורשת בסקיל לא להציע אלטרנטיבות גם אם הידע הפנימי לא כולל אותו.
+  - **שני נתיבי decode:** Bash + jq (ראשי), Python (fallback ל-Git Bash או סביבות חסרות jq).
+- **Related:** [[yuval-image-designer]], [[infrastructure]]

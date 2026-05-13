@@ -31,3 +31,17 @@
 - **Notes / Caveats:**
   - העלאת הקוד הראשונית ל-GitHub והוספת `.env.example` בוצעו תחת שם המשתמש `Ofir Kochva` (`ofirkochva-cell@users.noreply.github.com`).
 - **Related:** [[project-overview]], [[yael-content-writer]], [[yuval-image-designer]], [[chen-researcher]], [[infrastructure]], [[skills-inventory]]
+
+### 2026-05-13 — פרוטוקול תיאום yael→yuval נוסף ל-CLAUDE.md [shipped]
+- **What was done:**
+  - נוסף קטע "תהליך משולב — יעל + יובל (מאמרים עם תמונות)" ב-CLAUDE.md, מתחת לרשימת הצוות. הקטע מתאר את ה-7 שלבים שראובן עושה כשמתקבלת בקשה למאמר עם תמונות: הפעלת יעל → קבלת `{{IMAGE_NEEDED}}` placeholders → grep לחילוץ → הפעלת יובל פר תיאור → העתקה ל-`Output/images/<base>-<N>.png` → החלפת placeholders ב-MD/HTML → verification ודיווח.
+  - הוסף ליובל triggers (HE+EN) ברשימת הצוות.
+  - עודכן "מבנה התיקיות" לכלול את `Content/`, `Output/`, `yael/reference/`, `yuval/reference/`, `yuval/outputs/`.
+- **Decisions:**
+  - **ראובן הוא ה-integrator הבלעדי** — לא יעל ולא יובל מחליפים placeholders בעצמם. זה שומר על הפרדת תפקידים נקייה.
+  - **התמונות מועתקות ל-`Output/images/`** (ולא מקושרות ל-`yuval/outputs/`) — שומר על HTML standalone שאפשר לפתוח בדאבל-קליק.
+  - **הפעלת יובל פעם אחת לכל placeholder** (לא batch) — מאפשר reference scan וניסוח prompt לכל תמונה בנפרד.
+- **Notes / Caveats:**
+  - אם המאמר לא דורש תמונות (יעל החזירה "לא נדרשו תמונות") — ראובן מדלג על שלבים 4-6 ומסיים. הקטע ב-CLAUDE.md מתחיל מ"כשמתקבלת בקשה ליצירת מאמר שכולל תמונות".
+  - הפיצ'ר תלוי באמינות יעל בזיהוי מיקומים נכונים. אם נראה ש-placeholders נופלים במקומות לא מועילים — להוסיף הנחיות חדות יותר ל-yael.md.
+- **Related:** [[yael-content-writer]], [[yuval-image-designer]]
