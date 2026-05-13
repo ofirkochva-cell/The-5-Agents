@@ -1,0 +1,5 @@
+# Claude Code local-only settings (not part of the project)
+.claude/settings.local.json
+
+# macOS
+.DS_Store
